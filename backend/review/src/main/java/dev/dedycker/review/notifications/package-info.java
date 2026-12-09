@@ -1,5 +1,6 @@
 @org.springframework.modulith.ApplicationModule(
-        displayName = "Notifications"
+        displayName = "Notifications",
+        allowedDependencies = {}
         
 )
 package dev.dedycker.review.notifications;
