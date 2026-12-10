@@ -1,0 +1,25 @@
+### Nieuw project (bewaart het id voor de volgende requests)
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Joridek website",
+  "description": "Redesign homepage"
+}
+
+> {% client.global.set("projectId", response.body.id); %}
+
+### Alle projecten
+GET http://localhost:8080/api/projects
+
+### Eén project (gebruikt het id van hierboven)
+GET http://localhost:8080/api/projects/{{projectId}}
+
+### Bestaat niet (verwacht 404)
+GET http://localhost:8080/api/projects/00000000-0000-0000-0000-000000000000
+
+### Ongeldig: lege naam (verwacht 400)
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{ "name": "" }

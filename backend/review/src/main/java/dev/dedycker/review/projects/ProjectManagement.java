@@ -1,8 +1,7 @@
-package dev.dedycker.review.projects.internal;
+package dev.dedycker.review.projects;
 
-import dev.dedycker.review.projects.ProjectDetails;
-import dev.dedycker.review.projects.ProjectId;
-import dev.dedycker.review.projects.Projects;
+import dev.dedycker.review.projects.internal.Project;
+import dev.dedycker.review.projects.internal.ProjectRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ProjectManagement implements Projects {
+public class ProjectManagement   {
 
     private final ProjectRepository projectRepository;
 
@@ -18,7 +17,6 @@ public class ProjectManagement implements Projects {
         this.projectRepository = projectRepository;
     }
 
-    @Override
     @Transactional
     public ProjectDetails create(String name, String description) {
         Project project = new Project(name, description);
@@ -26,7 +24,6 @@ public class ProjectManagement implements Projects {
         return toDetails(project);
   }
 
-    @Override
     @Transactional(readOnly = true)
     public List<ProjectDetails> findAll() {
         return projectRepository.findAll().stream()
@@ -34,7 +31,6 @@ public class ProjectManagement implements Projects {
                 .toList();
     }
 
-    @Override
     @Transactional(readOnly = true)
     public Optional<ProjectDetails> findById(ProjectId id) {
         return projectRepository.findById(id.value()).map(this::toDetails);
