@@ -1,0 +1,52 @@
+### Nieuw project (bewaart projectId)
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{ "name": "Design test" }
+
+> {% client.global.set("projectId", response.body.id); %}
+
+### Design uploaden (bewaart designId)
+POST http://localhost:8080/api/projects/{{projectId}}/designs
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="title"
+
+Homepage v1
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="homepage.png"
+Content-Type: image/png
+
+< ./homepage.png
+--WebAppBoundary--
+
+> {% client.global.set("designId", response.body.id); %}
+
+### Designs van het project
+GET http://localhost:8080/api/projects/{{projectId}}/designs
+
+### De afbeelding zelf
+GET http://localhost:8080/api/designs/{{designId}}/content
+
+### Fout type (verwacht 415)
+POST http://localhost:8080/api/projects/{{projectId}}/designs
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="notes.txt"
+Content-Type: text/plain
+
+dit is geen afbeelding
+--WebAppBoundary--
+
+### Onbekend project (verwacht 404)
+POST http://localhost:8080/api/projects/00000000-0000-0000-0000-000000000000/designs
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="homepage.png"
+Content-Type: image/png
+
+< ./homepage.png
+--WebAppBoundary--
