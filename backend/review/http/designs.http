@@ -1,6 +1,7 @@
 ### Nieuw project (bewaart projectId)
 POST http://localhost:8080/api/projects
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 { "name": "Design test" }
 
@@ -9,6 +10,7 @@ Content-Type: application/json
 ### Design uploaden (bewaart designId)
 POST http://localhost:8080/api/projects/{{projectId}}/designs
 Content-Type: multipart/form-data; boundary=WebAppBoundary
+X-CSRF-TOKEN: {{csrf}}
 
 --WebAppBoundary
 Content-Disposition: form-data; name="title"
@@ -32,6 +34,7 @@ GET http://localhost:8080/api/designs/{{designId}}/content
 ### Fout type (verwacht 415)
 POST http://localhost:8080/api/projects/{{projectId}}/designs
 Content-Type: multipart/form-data; boundary=WebAppBoundary
+X-CSRF-TOKEN: {{csrf}}
 
 --WebAppBoundary
 Content-Disposition: form-data; name="file"; filename="notes.txt"
@@ -43,6 +46,7 @@ dit is geen afbeelding
 ### Onbekend project (verwacht 404)
 POST http://localhost:8080/api/projects/00000000-0000-0000-0000-000000000000/designs
 Content-Type: multipart/form-data; boundary=WebAppBoundary
+X-CSRF-TOKEN: {{csrf}}
 
 --WebAppBoundary
 Content-Disposition: form-data; name="file"; filename="homepage.png"

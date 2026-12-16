@@ -1,6 +1,7 @@
 ### Nieuw project (bewaart het id voor de volgende requests)
 POST http://localhost:8080/api/projects
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "name": "Joridek website",
@@ -21,5 +22,6 @@ GET http://localhost:8080/api/projects/00000000-0000-0000-0000-000000000000
 ### Ongeldig: lege naam (verwacht 400)
 POST http://localhost:8080/api/projects
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 { "name": "" }
