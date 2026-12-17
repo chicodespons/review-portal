@@ -1,5 +1,6 @@
 @org.springframework.modulith.ApplicationModule(
-        displayName = "Clients"
+        displayName = "Clients",
+        allowedDependencies = { "security"}
         
 )
 package dev.dedycker.review.clients;

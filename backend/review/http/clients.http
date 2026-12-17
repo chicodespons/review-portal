@@ -1,0 +1,46 @@
+### Klant aanmaken (eerst inloggen als admin via auth.http!)
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{ "name": "Joridek", "email": "jan@joridek.be" }
+
+> {% client.global.set("clientId", response.body.id); %}
+
+### Alle klanten
+GET http://localhost:8080/api/clients
+
+### Zelfde e-mail nog eens (verwacht 409)
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{ "name": "Dubbel", "email": "JAN@joridek.be" }
+
+### Magic link aanvragen (verwacht 202 — link staat in de console van de app)
+POST http://localhost:8080/api/auth/magic-link
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{ "email": "jan@joridek.be" }
+
+### Onbekend e-mailadres (verwacht óók 202, maar geen link in de console)
+POST http://localhost:8080/api/auth/magic-link
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{ "email": "bestaat-niet@example.com" }
+
+### Token verifiëren: plak het token uit de console hieronder
+@token = SzmMUCiS16qOkKM3hKBEcFBJQ3CGSiGPt0rjLFVUVVM
+POST http://localhost:8080/api/auth/magic-link/verify
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{ "token": "{{token}}" }
+
+### Wie ben ik nu? (verwacht ROLE_CLIENT)
+GET http://localhost:8080/api/auth/me
+
+### Projecten als klant (verwacht 403)
+GET http://localhost:8080/api/projects
