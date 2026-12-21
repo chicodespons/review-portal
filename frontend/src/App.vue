@@ -1,11 +1,19 @@
+vue
 <script setup lang="ts"></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+ <RouterView />
 </template>
 
-<style scoped></style>
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+}
+input,
+button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+</style>
