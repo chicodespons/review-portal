@@ -1,10 +1,9 @@
-vue
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth.ts'
 import { useRoute, useRouter } from 'vue-router'
 import { ref } from 'vue'
-import { ApiError } from '@/stores/api/http.ts'
-import { requestMagicLink } from '@/stores/api/auth.ts'
+import { ApiError } from '@/api/http.ts'
+import { requestMagicLink } from '@/api/auth.ts'
 
 const auth = useAuthStore()
 const router = useRouter()

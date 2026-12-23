@@ -1,4 +1,4 @@
-import { api, resetCsrfToken } from '@/stores/api/http.ts'
+import { api, resetCsrfToken } from '@/api/http.ts'
 
 export interface CurrentUser {
   name: string,

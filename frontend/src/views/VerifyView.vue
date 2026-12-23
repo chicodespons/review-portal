@@ -1,4 +1,3 @@
-vue
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth.ts'
 import { useRoute, useRouter } from 'vue-router'

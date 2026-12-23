@@ -2,3 +2,6 @@
 .env
 .env.*
 .idea/
+
+# Lokale uploads (IntelliJ-run vanuit de repo-root)
+data/

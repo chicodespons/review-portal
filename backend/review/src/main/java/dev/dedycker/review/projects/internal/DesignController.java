@@ -45,7 +45,7 @@ public class DesignController {
                 file.getSize(),
                 file.getInputStream());
 
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
                 .path("/api/designs/{id}")
                 .buildAndExpand(created.id().value())
                 .toUri();

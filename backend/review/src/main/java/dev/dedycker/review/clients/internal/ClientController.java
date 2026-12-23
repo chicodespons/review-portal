@@ -37,7 +37,7 @@ class ClientController {
                 .path("/{id}")
                 .buildAndExpand(created.id().value())
                 .toUri();
-        return ResponseEntity.created(location).build();
+        return ResponseEntity.created(location).body(created);
     }
 
     @GetMapping
@@ -45,7 +45,7 @@ class ClientController {
         return clientManagement.findAll();
     }
 
-    @GetMapping("/id")
+    @GetMapping("/{id}")
     ResponseEntity<ClientDetails> findById(@PathVariable UUID id) {
         return ResponseEntity.of(clientManagement.findById(new ClientId(id)));
     }
